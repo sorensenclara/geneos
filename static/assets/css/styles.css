@@ -646,6 +646,13 @@ main > section:nth-of-type(even)::before { transform: scaleX(-1); }
 .hx-hero h1 { font-size: clamp(36px, 5.2vw, 62px); line-height: 1.05; margin-bottom: 20px; }
 .hx-hero h1 .hx-kicker { display: block; font-size: 13px; line-height: 1.6; }
 .hx-h1-main { display: block; max-width: 12ch; }
+/* Hero del inicio: una sola columna, título en dos líneas y botones en fila */
+.page-home .hx-hero-grid { grid-template-columns: minmax(0, 720px); }
+.page-home .hx-h1-main { max-width: none; }
+.page-home .hx-hero .btn-row { flex-wrap: nowrap; }
+.hx-kicker-line { display: flex !important; align-items: center; gap: 14px; }
+.hx-kicker-line::before { content: ""; width: 40px; height: 2px; background: currentColor; opacity: .8; flex: none; }
+@media (max-width: 560px) { .page-home .hx-h1-main br { display: none; } .page-home .hx-hero .btn-row { flex-wrap: wrap; } }
 .hx-hero .hx-lead { max-width: 520px; margin-bottom: 30px; }
 .hx-benefits { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.3; }
 .hx-benefits li { display: flex; flex-direction: column; align-items: center; gap: 10px; }
