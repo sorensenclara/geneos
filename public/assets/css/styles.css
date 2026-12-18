@@ -563,20 +563,28 @@ ol.steps { padding: 0; margin: 0; }
 .media-text .text-block .eyebrow::before { display: none; }
 .geagro-card .btn { padding: 11px 22px; font-size: 15px; }
 
-/* ---------- Barra superior de productos ---------- */
-.topbar { position: relative; background: #000; }
-/* Separador con el menú: dos líneas finas en degradé azul ↔ verde de GENEOS */
-.topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; pointer-events: none;
-  background: linear-gradient(90deg, var(--blue), var(--green)) top / 100% 1px no-repeat,
-              linear-gradient(90deg, var(--green), var(--blue)) bottom / 100% 1px no-repeat; }
-.topbar-inner { display: flex; align-items: center; justify-content: flex-end; min-height: 46px; }
-.topbar-products { list-style: none; display: flex; align-items: center; gap: 22px; }
-.topbar-products a { display: block; padding: 11px 0; opacity: .75; transition: opacity .2s, transform .2s; }
-.topbar-products a:hover, .topbar-products a:focus-visible { opacity: 1; transform: translateY(-1px); }
-.topbar-products img { height: 22px; width: auto; filter: brightness(0) invert(1); }
-@media (max-width: 1000px) { .topbar-products { gap: 16px; } .topbar-products img { height: 19px; } }
-/* Seis productos: en el celular van en dos filas centradas */
-@media (max-width: 760px) { .topbar-inner { justify-content: center; } .topbar-products { flex-wrap: wrap; justify-content: center; gap: 2px 20px; padding-block: 6px; } .topbar-products a { padding: 6px 0; } .topbar-products img { height: 17px; } }
+/* ---------- Barra superior de productos ----------
+   36 px, integrada al menú principal: negra con el encabezado oscuro y blanca con el claro.
+   Logos en gris, todos con el mismo peso; al pasar el mouse toman sus colores. En el celular no se muestra. */
+.topbar { position: relative; background: #000; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.topbar-inner { display: flex; align-items: center; justify-content: flex-end; height: 35px; }
+.topbar-products { list-style: none; display: flex; align-items: center; gap: 26px; margin: 0; padding: 0; }
+.topbar-products a { display: flex; align-items: center; height: 35px; }
+.tb-logo { display: block; height: 16px; width: auto; transition: filter .25s, opacity .25s; }
+/* Mismo peso visual: los logos más anchos o más llenos van apenas más bajos */
+.tb-gemedical .tb-logo { height: 14px; }
+.tb-geclub .tb-logo, .tb-gema .tb-logo { height: 17px; }
+.tb-logo-claro { display: none; }
+.tb-logo-oscuro { filter: grayscale(1) brightness(0) invert(.72); }
+.topbar-products a:hover .tb-logo, .topbar-products a:focus-visible .tb-logo { filter: none; }
+/* Encabezado claro */
+[data-tema="claro"] .topbar, .topbar.head-claro { background: #fff; border-bottom-color: rgba(0, 0, 0, .08); }
+[data-tema="claro"] .topbar .tb-logo-oscuro, .topbar.head-claro .tb-logo-oscuro { display: none; }
+[data-tema="claro"] .topbar .tb-logo-claro, .topbar.head-claro .tb-logo-claro { display: block; filter: grayscale(1) brightness(0) opacity(.42); }
+[data-tema="claro"] .topbar a:hover .tb-logo-claro, [data-tema="claro"] .topbar a:focus-visible .tb-logo-claro,
+.topbar.head-claro a:hover .tb-logo-claro, .topbar.head-claro a:focus-visible .tb-logo-claro { filter: none; }
+@media (max-width: 1000px) { .topbar-products { gap: 18px; } }
+@media (max-width: 760px) { .topbar { display: none; } }
 
 /* ---------- Ondas entre secciones ----------
    Cada sección (salvo la primera) dibuja una onda arriba, del color con el que empieza,
