@@ -5,23 +5,27 @@
       <p>Cooperativa de trabajo que desarrolla software libre para organizaciones de Argentina y Latinoamérica: sistemas de gestión, apps, sitios web y plataformas e-learning.</p>
       <a class="footer-about-link" href="{{ url('/quienes-somos/') }}">Quiénes somos →</a>
     </div>
+    <nav class="footer-nav" aria-label="Productos">
+      <h2 class="footer-title">Productos</h2>
+      <ul class="footer-links">
+        {% for p in PRODUCTOS.values() %}<li><a href="{{ url(p.pagina) }}">{{ p.nombre }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
     <nav class="footer-nav" aria-label="Servicios">
       <h2 class="footer-title">Servicios</h2>
       <ul class="footer-links">
-        <li><a href="{{ url('/software-de-gestion-completo/') }}">Software de gestión ERP (Odoo)</a></li>
-        <li><a href="{{ url('/software-gestion-matafuegos-extintores/') }}">Software para matafuegos</a></li>
-        <li><a href="{{ url('/software-agropecuario-geagro/') }}">Software agropecuario</a></li>
         <li><a href="{{ url('/staff-augmentation/') }}">Staff augmentation</a></li>
         <li><a href="{{ url('/desarrollo-apps-sitios-web-cooperativos/') }}">Apps y sitios web</a></li>
         <li><a href="{{ url('/plataformas-e-learning-lms-moodle/') }}">Campus virtual Moodle</a></li>
         <li><a href="{{ url('/diseno-sitios-web-identidades/') }}">Diseño web e identidad</a></li>
+        <li><a href="{{ url('/servicios/') }}">Todos los servicios</a></li>
       </ul>
     </nav>
     <nav class="footer-nav" aria-label="Cooperativa">
       <h2 class="footer-title">GENEOS</h2>
       <ul class="footer-links">
         <li><a href="{{ url('/quienes-somos/') }}">Quiénes somos</a></li>
-        <li><a href="{{ url('/servicios/') }}">Todos los servicios</a></li>
         <li><a href="{{ url('/recursos/') }}">Recursos de marca</a></li>
         <li><a href="{{ url('/contacto-geneos/') }}">Contacto</a></li>
       </ul>

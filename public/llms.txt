@@ -1,6 +1,6 @@
 # GENEOS
 
-> Cooperativa de Trabajo GENEOS Ltda. (Tandil, Argentina): desarrollo de software libre para organizaciones de Argentina y Latinoamérica. Productos propios GERP (ERP basado en Odoo), GEMA (gestión de talleres de matafuegos) y GEAGRO (gestión agropecuaria), además de staff augmentation, apps, sitios web, campus Moodle y diseño.
+> Cooperativa de Trabajo GENEOS Ltda. (Tandil, Argentina): desarrollo de software libre para organizaciones de Argentina y Latinoamérica. Productos propios GERP (ERP basado en Odoo), GEAGRO (gestión agropecuaria), GEMEDICAL (centros de salud), GECLUB (clubes), GEPIX (cartelería digital) y GEMA (talleres de matafuegos), además de staff augmentation, apps, sitios web, campus Moodle y diseño.
 
 Contacto: info@geneos.com.ar · WhatsApp +54 9 249 452-1418 · Alem 1015, Tandil, Buenos Aires
 
@@ -10,15 +10,21 @@ Contacto: info@geneos.com.ar · WhatsApp +54 9 249 452-1418 · Alem 1015, Tandil
 - [GERP | Software de gestión empresarial – GENEOS](https://geneos.coop.ar/software-de-gestion-completo/): GERP, el software de gestión empresarial para pymes de GENEOS: integra ventas, compras, stock, facturación y contabilidad en una sola plataforma online.
 - [GEMA | Software para talleres de matafuegos – GENEOS](https://geneos.coop.ar/software-gestion-matafuegos-extintores/): GEMA, el software de gestión para talleres de matafuegos de GENEOS: clientes, extintores, órdenes de trabajo, vencimientos y avisos en una plataforma online.
 - [GEAGRO: software agropecuario de la cooperativa GENEOS](https://geneos.coop.ar/software-agropecuario-geagro/): GEAGRO es el software agropecuario que desarrolla la cooperativa GENEOS en Tandil, con versiones para cereales y viñedos. Planes y demo en geagro.ar.
+- [GEMEDICAL: software médico de la cooperativa GENEOS](https://geneos.coop.ar/software-medico-turnos-historia-clinica/): GEMEDICAL, el software para centros de salud de GENEOS: turnero online, historia clínica, recordatorios y la web del centro. Planes en gemedical.ar.
+- [GECLUB: software para clubes de la cooperativa GENEOS](https://geneos.coop.ar/software-gestion-clubes/): GECLUB, la plataforma de GENEOS para clubes: socios, cuotas y tesorería, actividades, espacios y la web del club. Módulos y demo en geclub.ar.
+- [GEPIX: cartelería digital de la cooperativa GENEOS](https://geneos.coop.ar/carteleria-digital-gepix/): GEPIX, la cartelería digital de GENEOS: creá, programá y mostrá contenidos en todas tus pantallas desde un solo lugar, con playlists y gamificación.
 - [Staff Augmentation en Argentina | Talento IT – GENEOS](https://geneos.coop.ar/staff-augmentation/): Ampliá tu equipo con desarrolladores, DevOps, analistas y diseñadores UX/UI de Argentina. Staff augmentation flexible con GENEOS.
 - [Desarrollo de aplicaciones y sitios web a medida | GENEOS](https://geneos.coop.ar/desarrollo-apps-sitios-web-cooperativos/): Sitios web a medida y autoadministrables con Wagtail, y aplicaciones web con usuarios, formularios y mapas. Desarrollo con software libre en Argentina.
 - [Plataformas e-learning y campus virtual Moodle | GENEOS](https://geneos.coop.ar/plataformas-e-learning-lms-moodle/): Creamos campus virtuales en Moodle para universidades, institutos y empresas: diseño a medida, gamificación con H5P, capacitación y soporte. Argentina y Latam.
 - [Diseño web, identidad visual y comunicación | GENEOS](https://geneos.coop.ar/diseno-sitios-web-identidades/): Diseño de sitios web UX/UI, identidades visuales y estrategia de comunicación digital para cooperativas, pymes e instituciones de Argentina y Latinoamérica.
 - [Quiénes somos: cooperativa de software en Tandil | GENEOS](https://geneos.coop.ar/quienes-somos/): Cooperativa de software de Tandil que desarrolla sistemas de gestión y soluciones digitales a medida con software libre. Conocé al equipo de GENEOS.
-- [Recursos de marca: logos y brochures | GENEOS](https://geneos.coop.ar/recursos/): Descargá los logotipos oficiales, manuales de identidad y brochures comerciales de GENEOS y de sus productos GERP, GEAGRO y GEMA.
+- [Recursos de marca: logos y brochures | GENEOS](https://geneos.coop.ar/recursos/): Descargá los logotipos oficiales, manuales de identidad y brochures comerciales de GENEOS y de sus productos GERP, GEAGRO, GEMA y más.
 - [Contacto | GENEOS, cooperativa de software libre](https://geneos.coop.ar/contacto-geneos/): Escribinos por WhatsApp, mail o formulario. Software a medida con Django, Wagtail, Odoo, Moodle y diseño para Argentina y Latinoamérica. Alem 1015, Tandil.
 
 ## Productos
 - [GERP](https://gerp.ar/): Software de gestión
 - [GEAGRO](https://geagro.ar/): Gestión agropecuaria
-- [GEMA](https://gema.geneos.com.ar/): Gestión de matafuegos
+- [GEMEDICAL](https://gemedical.ar/): Gestión de centros de salud
+- [GECLUB](https://geclub.ar/): Gestión de clubes
+- [GEPIX](https://gepix.ar/): Cartelería digital inteligente
+- [GEMA](https://gema.ar/): Gestión de matafuegos

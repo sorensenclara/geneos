@@ -500,7 +500,7 @@ dialog.member::backdrop { background: rgba(0,0,0,.72); }
 .services-list .more-link:hover { text-decoration: underline; }
 
 /* ---------- Footer con enlaces ---------- */
-.footer-cols { display: grid; grid-template-columns: 1.3fr 1fr .8fr 1.2fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid #222; }
+.footer-cols { display: grid; grid-template-columns: 1.3fr .7fr .9fr .7fr 1.2fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid #222; }
 .footer-about img { width: 140px; margin-bottom: 14px; }
 .footer-about p { font-size: 15px; opacity: .75; }
 .footer-title { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--green-bright); margin-bottom: 14px; }
@@ -574,7 +574,9 @@ ol.steps { padding: 0; margin: 0; }
 .topbar-products a { display: block; padding: 6px 0; opacity: .75; transition: opacity .2s, transform .2s; }
 .topbar-products a:hover, .topbar-products a:focus-visible { opacity: 1; transform: translateY(-1px); }
 .topbar-products img { height: 20px; width: auto; filter: brightness(0) invert(1); }
-@media (max-width: 760px) { .topbar-inner { justify-content: center; } .topbar-products { gap: 18px; } .topbar-products img { height: 18px; } }
+@media (max-width: 1000px) { .topbar-products { gap: 16px; } .topbar-products img { height: 18px; } }
+/* Seis productos: en el celular van en dos filas centradas */
+@media (max-width: 760px) { .topbar-inner { justify-content: center; } .topbar-products { flex-wrap: wrap; justify-content: center; gap: 0 18px; padding-block: 2px; } .topbar-products a { padding: 5px 0; } .topbar-products img { height: 16px; } }
 
 /* ---------- Ondas entre secciones ----------
    Cada sección (salvo la primera) dibuja una onda arriba, del color con el que empieza,
@@ -644,7 +646,7 @@ main > section:nth-of-type(even)::before { transform: scaleX(-1); }
 @media (max-width: 900px) { .hx-hero-grid { grid-template-columns: 1fr; } .hx-benefits { grid-template-columns: repeat(2, 1fr); row-gap: 24px; } }
 
 /* Productos */
-.hx-product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.hx-product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .hx-product { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 26px rgba(15, 23, 42, .07); border-top: 4px solid var(--acc); transition: transform .2s, box-shadow .2s; }
 .hx-product:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(15, 23, 42, .12); }
 .hx-product-photo { aspect-ratio: 16 / 10; overflow: hidden; background: #e9edf1; }
@@ -665,7 +667,14 @@ main > section:nth-of-type(even)::before { transform: scaleX(-1); }
 .hx-cta { margin: auto 20px 22px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--acc); text-decoration: none; }
 .hx-cta .icon { width: 17px; height: 17px; fill: none; transition: transform .2s; }
 .hx-cta:hover .icon { transform: translateX(4px); }
+/* Desarrollos a medida: tarjeta horizontal a todo el ancho, debajo de los seis productos */
+.hx-product-wide { grid-column: 1 / -1; flex-direction: row; align-items: stretch; }
+.hx-product-wide .hx-product-photo { flex: 0 0 38%; aspect-ratio: auto; min-height: 220px; }
+.hx-product-wide .hx-product-body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 26px 12px 4px 16px; }
+.hx-product-wide .hx-badge { margin: 0 0 0 20px; }
+.hx-product-wide p { max-width: 60ch; }
 @media (max-width: 1000px) { .hx-product-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .hx-product-wide { flex-direction: column; } .hx-product-wide .hx-product-photo { flex: none; aspect-ratio: 16 / 10; min-height: 0; } .hx-product-wide .hx-product-body { padding: 0; } .hx-product-wide .hx-badge { margin: -30px 0 0 20px; } }
 @media (max-width: 560px) { .hx-product-grid { grid-template-columns: 1fr; } }
 
 /* Servicios */

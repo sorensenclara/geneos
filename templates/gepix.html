@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m with context %}
+{% import "partials/product.html" as pp with context %}
+{#
+  GEPIX · presentación institucional dentro de GENEOS.
+  Contenido armado a partir del brochure de GEPIX (dic 2026). Su web comercial (gepix.ar) todavía no está hecha:
+  cuando exista, ir a data/productos.json y dejar url_confirmada en true para que aparezcan los botones.
+  Las imágenes salen del brochure; el logo es una exportación provisoria hasta sumar el SVG oficial (carpeta Logotipo/ del repo de GEPIX).
+#}
+{% set COMMERCIAL = PRODUCTOS.gepix.sitio %}
+{% set P = "#c22a72" %}{% set U = "#553088" %}
+
+{% block schema %}
+{{ jsonld({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GEPIX",
+  "alternateName": "GEPIX Cartelería Digital Inteligente", "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Software de cartelería digital", "operatingSystem": "Web",
+  "description": description, "url": abs_url(page.out), "sameAs": [COMMERCIAL] if COMMERCIAL else [],
+  "image": abs_url("assets/img/og/gepix.jpg"), "publisher": {"@id": abs_url("#organizacion")},
+  "featureList": ["Gestión centralizada de pantallas", "Playlists", "Programación por fecha y horario", "Editor visual de contenidos", "Indicadores de resultados", "Gamificación con código QR"]}) }}
+{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/product.css') }}">{% endblock %}
+{% block body_class %}page-gepix page-product{% endblock %}
+
+{% block content %}
+<div class="pp pp-theme-gepix">
+
+{{ pp.hero({
+  "wave_next": "#fff",
+  "logo": "productos/gepix-logo-blanco.webp", "logo_alt": "GEPIX, cartelería digital inteligente", "logo_w": 300, "logo_h": 78,
+  "title": [["Cartelería digital", false], ["sin complicaciones", true]],
+  "lead": "Con GEPIX creás, programás y mostrás contenidos en todas las pantallas de tu comercio o institución desde un solo lugar. Y te olvidás del pendrive.",
+  "actions": ([{"label": "Visitar sitio de GEPIX", "href": COMMERCIAL, "style": "accent", "icon": "bi-box-arrow-up-right", "external": true}] if COMMERCIAL else [])
+             + [{"label": "Conocer GEPIX", "href": "#que-es", "style": "outline-light", "icon": "bi-arrow-down"}],
+  "media": {"shot": {"src": "gepix/gepix-hero.webp", "alt": "GEPIX: promoción en el televisor de un café y el panel de contenidos en una notebook", "w": 1100, "h": 967}},
+}) }}
+
+{{ pp.intro({
+  "id": "que-es", "title": "Qué es GEPIX",
+  "button": {"label": "Conocer más sobre GEPIX", "href": COMMERCIAL, "icon": "bi-box-arrow-up-right", "external": true} if COMMERCIAL else None,
+  "text": "GEPIX es la plataforma de <strong>cartelería digital</strong> que desarrollamos en GENEOS. Reemplaza el ir y venir con pendrives de televisor en televisor por una <strong>gestión centralizada</strong>: actualizás promociones, precios y novedades una vez y se ven en <strong>todas tus pantallas</strong>, en el momento justo.",
+  "items": [["bi-display", "Todas tus pantallas desde un solo lugar"], ["bi-calendar-event", "Contenidos programados por fecha y horario"], ["bi-pencil", "Editor simple y visual"], ["bi-graph-up-arrow", "Indicadores de resultados"]],
+}) }}
+
+{{ pp.steps({
+  "id": "como-funciona", "wave_next": "#fff",
+  "eyebrow": "Cómo funciona", "title": "De una idea a todas tus pantallas", "dot": true,
+  "lead": "Un flujo simple para comunicar lo que necesitás, cuando lo necesitás.",
+  "items": [
+    {"icon": "bi-pencil", "title": "Creá", "text": "Diseñá o subí tus contenidos."},
+    {"icon": "bi-window-stack", "title": "Organizá", "text": "Agrupalos en playlists por campaña, espacio o momento del día."},
+    {"icon": "bi-calendar3", "title": "Programá", "text": "Definí cuándo y dónde se muestra cada uno."},
+    {"icon": "bi-display", "title": "Reproducí", "text": "Las pantallas se actualizan solas."},
+  ],
+}) }}
+
+{{ pp.modules({
+  "id": "beneficios", "eyebrow": "Beneficios", "title": "Una solución simple, flexible y potente",
+  "items": [
+    {"icon": "bi-display", "color": P, "title": "Gestión centralizada", "text": "Administrá todas tus pantallas desde un solo lugar."},
+    {"icon": "bi-window-stack", "color": U, "title": "Playlists personalizadas", "text": "Contenidos por campañas, espacios o momentos del día."},
+    {"icon": "bi-calendar-event", "color": P, "title": "Programación flexible", "text": "Publicá al instante o con fecha y horario."},
+    {"icon": "bi-image", "color": U, "title": "Contenidos atractivos", "text": "Promociones, precios, menús y novedades con un editor visual."},
+    {"icon": "bi-bar-chart-line", "color": P, "title": "Seguimiento de resultados", "text": "El rendimiento de tus contenidos con indicadores claros."},
+    {"icon": "bi-arrows-angle-expand", "color": U, "title": "Compatible y escalable", "text": "Televisores, monitores y pantallas de distintos tamaños."},
+  ],
+}) }}
+
+{{ pp.showcase({
+  "id": "gamificacion", "soft": true, "eyebrow": "Gamificación", "title": "Tus pantallas también pueden jugar",
+  "text": "Convertí cada promoción en una <strong>experiencia interactiva</strong>: tus clientes escanean un código QR, participan en juegos desde el celular y suman puntos que se convierten en <strong>premios, descuentos o cupones</strong>, mientras las pantallas acompañan la experiencia.",
+  "checks": ["Escaneá y participá|Desde el celular, con un código QR", "Jugá y sumá puntos|Dinámicas que hacen más entretenida la compra", "Ganá beneficios|Premios, descuentos y cupones"],
+  "shot": {"src": "gepix/gepix-gamificacion.webp", "alt": "Cliente jugando desde el celular a una promoción de GEPIX que se muestra en la pantalla del local", "w": 785, "h": 501},
+}) }}
+
+{{ pp.modules({
+  "id": "para-quien", "cols": 3, "eyebrow": "A quién está dirigido", "title": "Para cualquier espacio con pantallas",
+  "items": [
+    {"icon": "bi-shop", "color": P, "title": "Comercios", "text": "Cafés, restaurantes, estaciones de servicio y locales con promociones que cambian."},
+    {"icon": "bi-buildings", "color": U, "title": "Instituciones", "text": "Espacios que comunican información importante a su público."},
+    {"icon": "bi-diagram-3", "color": P, "title": "Organizaciones con varias sedes", "text": "Una sola gestión para las pantallas de todas sus sucursales."},
+  ],
+}) }}
+
+{{ pp.about({
+  "id": "geneos", "color": "#fff",
+  "eyebrow": "Desarrollado por GENEOS", "title": "Un producto de nuestra cooperativa de software.",
+  "paragraphs": ["GEPIX es un desarrollo de <strong>GENEOS</strong>, cooperativa de tecnología de Tandil con más de 10 años creando soluciones con software libre.",
+                 "Acompañamos a cada comercio en la puesta en marcha de sus pantallas y en la creación de sus primeros contenidos."],
+  "stats": [{"icon": "bi-calendar-event", "title": "10+ años", "text": "desarrollando software"},
+            {"icon": "bi-people", "title": "Equipo propio", "text": "desarrollo y soporte"},
+            {"icon": "bi-code-slash", "title": "Software libre", "text": "soluciones que evolucionan"}],
+}) }}
+
+{{ pp.band({
+  "eyebrow": "GEPIX",
+  "title": "Transformá tus pantallas en comunicación que impacta.",
+  "text": "Te mostramos GEPIX funcionando y respondemos tus consultas.",
+  "actions": ([{"label": "Visitar sitio de GEPIX", "href": COMMERCIAL, "style": "accent", "icon": "bi-box-arrow-up-right", "external": true}] if COMMERCIAL else [])
+             + [{"label": "Escribinos por WhatsApp", "href": wa('Hola, quiero consultar por GEPIX'), "style": "ghost-light", "icon": "bi-whatsapp", "external": true}],
+}) }}
+
+</div>
+{% endblock %}

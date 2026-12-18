@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m with context %}
+{% import "partials/product.html" as pp with context %}
+{#
+  GEMEDICAL · presentación institucional dentro de GENEOS.
+  La landing comercial completa (módulos en detalle, planes, preguntas frecuentes y prueba gratis) vive en el
+  proyecto independiente web-gemedical (gemedical.ar). Este contenido es propio: no copiar párrafos de la comercial.
+#}
+{% set COMMERCIAL = PRODUCTOS.gemedical.sitio %}
+{% set V = "#6b3583" %}{% set D = "#a86d00" %}
+
+{% block schema %}
+{{ jsonld({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GEMEDICAL",
+  "alternateName": "GEMEDICAL Gestión de Centros de Salud", "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Software médico para consultorios y centros de salud", "operatingSystem": "Web",
+  "description": description, "url": abs_url(page.out), "sameAs": [COMMERCIAL] if COMMERCIAL else [],
+  "image": abs_url("assets/img/og/gemedical.jpg"), "publisher": {"@id": abs_url("#organizacion")},
+  "featureList": ["Turnero online", "Agenda del centro", "Historia clínica", "Seguimiento de pacientes", "Recordatorios por email y WhatsApp", "Página web del centro"]}) }}
+{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/product.css') }}">{% endblock %}
+{% block body_class %}page-gemedical page-product{% endblock %}
+
+{% block content %}
+<div class="pp pp-theme-gemedical">
+
+{{ pp.hero({
+  "wave_next": "#fff",
+  "logo": "productos/gemedical-logo-blanco.svg", "logo_alt": "GEMEDICAL, gestión de centros de salud", "logo_w": 300, "logo_h": 50,
+  "title": [["Software para", false], ["centros de salud", true]],
+  "lead": "GEMEDICAL organiza los turnos, la atención y el seguimiento de los pacientes de consultorios, centros médicos y clínicas, en una plataforma online.",
+  "actions": ([{"label": "Visitar sitio de GEMEDICAL", "href": COMMERCIAL, "style": "accent", "icon": "bi-box-arrow-up-right", "external": true}] if COMMERCIAL else [])
+             + [{"label": "Conocer GEMEDICAL", "href": "#que-es", "style": "outline-light", "icon": "bi-arrow-down"}],
+  "media": {"shot": {"src": "gemedical/gemedical-hero.webp", "alt": "GEMEDICAL: agenda del centro de salud en la notebook y turnos del paciente en el celular", "w": 1400, "h": 900}},
+}) }}
+
+{{ pp.intro({
+  "id": "que-es", "title": "Qué es GEMEDICAL",
+  "button": {"label": "Conocer más sobre GEMEDICAL", "href": COMMERCIAL, "icon": "bi-box-arrow-up-right", "external": true} if COMMERCIAL else None,
+  "text": "GEMEDICAL es el <strong>software médico</strong> que desarrollamos en GENEOS. Reúne en un mismo lugar la <strong>agenda de turnos</strong>, la <strong>historia clínica</strong> de cada paciente y la <strong>comunicación con los pacientes</strong>, para que el equipo dedique menos tiempo a la administración y más a la atención.",
+  "items": [["bi-calendar-check", "Turnos online las 24 horas"], ["bi-file-earmark-text", "Historia clínica digital"], ["bi-bell", "Recordatorios automáticos"], ["bi-globe", "Página web del centro"]],
+}) }}
+
+{{ pp.modules({
+  "id": "funcionalidades", "soft": true, "eyebrow": "Funcionalidades", "title": "Todo lo que necesita tu centro",
+  "items": [
+    {"icon": "bi-calendar3", "color": V, "title": "Agenda del centro", "text": "Los turnos del día de cada profesional, con sobreturnos y asistencias."},
+    {"icon": "bi-phone", "color": D, "title": "Turnero online", "text": "Los pacientes reservan, cambian o cancelan su turno desde el celular."},
+    {"icon": "bi-clipboard2-plus", "color": V, "title": "Historia clínica", "text": "Fichas por especialidad y el historial de cada paciente."},
+    {"icon": "bi-people", "color": D, "title": "Profesionales y equipo", "text": "Horarios, cupos y accesos según el rol de cada persona."},
+    {"icon": "bi-bell", "color": V, "title": "Recordatorios", "text": "Avisos por email y WhatsApp para reducir las ausencias."},
+    {"icon": "bi-window-stack", "color": D, "title": "Web y panel del paciente", "text": "La página del centro y un espacio propio para cada paciente."},
+  ],
+}) }}
+
+{{ pp.showcase({
+  "id": "web-del-centro", "eyebrow": "Presencia digital", "title": "Tu centro, también en internet",
+  "text": "Cada centro tiene su <strong>propia página web</strong> con sus especialidades, profesionales y datos de contacto. Desde ahí, los pacientes sacan turno y consultan sus próximas citas sin llamar por teléfono.",
+  "checks": ["Especialidades y profesionales", "Reserva de turnos desde la web", "Panel del paciente con sus turnos y su grupo familiar"],
+  "shot": {"src": "gemedical/gemedical-web.webp", "alt": "Página web de un centro de salud hecha con GEMEDICAL", "w": 1400, "h": 900},
+}) }}
+
+{{ pp.modules({
+  "id": "para-quien", "soft": true, "cols": 3, "eyebrow": "A quién está dirigido", "title": "Para profesionales de todas las especialidades",
+  "items": [
+    {"icon": "bi-person", "color": V, "title": "Consultorios", "text": "Profesionales que atienden de forma independiente o comparten consultorio."},
+    {"icon": "bi-buildings", "color": D, "title": "Centros médicos y clínicas", "text": "Equipos con varias especialidades, agendas y profesionales."},
+    {"icon": "bi-diagram-3", "color": V, "title": "Cooperativas y redes de salud", "text": "Organizaciones con varios centros que comparten la gestión."},
+  ],
+}) }}
+
+{{ pp.about({
+  "id": "geneos", "color": "#fff",
+  "eyebrow": "Desarrollado por GENEOS", "title": "Un producto de nuestra cooperativa de software.",
+  "paragraphs": ["GEMEDICAL es un desarrollo de <strong>GENEOS</strong>, cooperativa de tecnología de Tandil con más de 10 años creando soluciones con software libre.",
+                 "Lo mantenemos y lo mejoramos junto a los centros que lo usan, y acompañamos a cada equipo durante la puesta en marcha."],
+  "stats": [{"icon": "bi-calendar-event", "title": "10+ años", "text": "desarrollando software"},
+            {"icon": "bi-people", "title": "Equipo propio", "text": "desarrollo y soporte"},
+            {"icon": "bi-code-slash", "title": "Software libre", "text": "soluciones que evolucionan"}],
+}) }}
+
+{{ pp.band({
+  "eyebrow": "GEMEDICAL",
+  "title": "Tu centro de salud, más conectado.",
+  "text": "Módulos, planes y la prueba gratis, en el sitio de GEMEDICAL.",
+  "actions": ([{"label": "Visitar sitio de GEMEDICAL", "href": COMMERCIAL, "style": "accent", "icon": "bi-box-arrow-up-right", "external": true}] if COMMERCIAL else [])
+             + [{"label": "Escribinos por WhatsApp", "href": wa('Hola, quiero consultar por GEMEDICAL'), "style": "ghost-light", "icon": "bi-whatsapp", "external": true}],
+}) }}
+
+</div>
+{% endblock %}

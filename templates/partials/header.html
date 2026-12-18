@@ -1,9 +1,9 @@
+{# «Productos» se arma desde data/productos.json (mismo orden que la barra superior) #}
+{% set prod_nav = [] %}{% for p in PRODUCTOS.values() %}{% set _ = prod_nav.append((p.menu, p.pagina)) %}{% endfor %}
 {% set nav = [
   ("Quiénes somos", "/quienes-somos/", []),
-  ("Servicios y productos", "/servicios/", [
-    ("Software de Gestión – GERP", "/software-de-gestion-completo/"),
-    ("Software de Matafuegos – GEMA", "/software-gestion-matafuegos-extintores/"),
-    ("Software Agropecuario – GEAGRO", "/software-agropecuario-geagro/"),
+  ("Productos", "/#soluciones", prod_nav),
+  ("Servicios", "/servicios/", [
     ("Staff Augmentation", "/staff-augmentation/"),
     ("Apps y sitios web", "/desarrollo-apps-sitios-web-cooperativos/"),
     ("E-learning", "/plataformas-e-learning-lms-moodle/"),

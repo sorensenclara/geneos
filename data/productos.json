@@ -1,12 +1,17 @@
 {
   "_comentario": [
-    "Webs independientes de los productos. Una sola configuración para la barra superior y los botones de las páginas de producto.",
+    "Webs independientes de los productos. Una sola configuración para la barra superior, el menú y los botones de las páginas de producto.",
+    "El orden de este archivo es el orden de la barra superior y del menú «Productos».",
     "url: dirección de la web del producto. url_confirmada: si es la web oficial definitiva.",
     "Los botones «Visitar sitio de …» y «Conocer más sobre …» solo se muestran con url_confirmada = true.",
     "La barra superior usa url aunque no esté confirmada (comportamiento actual).",
+    "pagina: página del producto dentro del sitio de GENEOS. menu: texto del producto en el menú.",
     "A futuro, GENEOS Web Admin escribe este archivo desde «Sitios y contacto» (dominio y dominio confirmado)."
   ],
-  "gerp":   {"nombre": "GERP",   "descripcion": "Software de gestión",   "url": "https://gerp.ar/",   "url_confirmada": true,  "logo": "productos/gerp.svg"},
-  "geagro": {"nombre": "GEAGRO", "descripcion": "Gestión agropecuaria",  "url": "https://geagro.ar/", "url_confirmada": true,  "logo": "productos/geagro.svg"},
-  "gema":   {"nombre": "GEMA",   "descripcion": "Gestión de matafuegos", "url": "https://gema.geneos.com.ar/", "url_confirmada": false, "logo": "productos/gema.svg"}
+  "gerp":      {"nombre": "GERP",      "descripcion": "Software de gestión",            "url": "https://gerp.ar/",      "url_confirmada": true, "logo": "productos/gerp.svg",      "pagina": "/software-de-gestion-completo/",             "menu": "GERP · Software de gestión"},
+  "geagro":    {"nombre": "GEAGRO",    "descripcion": "Gestión agropecuaria",           "url": "https://geagro.ar/",    "url_confirmada": true, "logo": "productos/geagro.svg",    "pagina": "/software-agropecuario-geagro/",             "menu": "GEAGRO · Gestión agropecuaria"},
+  "gemedical": {"nombre": "GEMEDICAL", "descripcion": "Gestión de centros de salud",    "url": "https://gemedical.ar/", "url_confirmada": true, "logo": "productos/gemedical.svg", "pagina": "/software-medico-turnos-historia-clinica/",  "menu": "GEMEDICAL · Centros de salud"},
+  "geclub":    {"nombre": "GECLUB",    "descripcion": "Gestión de clubes",              "url": "https://geclub.ar/",    "url_confirmada": true, "logo": "productos/geclub.svg",    "pagina": "/software-gestion-clubes/",                  "menu": "GECLUB · Gestión de clubes"},
+  "gepix":     {"nombre": "GEPIX",     "descripcion": "Cartelería digital inteligente", "url": "https://gepix.ar/",     "url_confirmada": true, "logo": "productos/gepix.webp",    "pagina": "/carteleria-digital-gepix/",                 "menu": "GEPIX · Cartelería digital"},
+  "gema":      {"nombre": "GEMA",      "descripcion": "Gestión de matafuegos",          "url": "https://gema.ar/",      "url_confirmada": true, "logo": "productos/gema.svg",      "pagina": "/software-gestion-matafuegos-extintores/",   "menu": "GEMA · Talleres de matafuegos"}
 }

@@ -35,42 +35,50 @@
       <div>
         <p class="hx-eyebrow">Nuestras soluciones</p>
         <h2 class="hx-title">Productos para cada necesidad</h2>
-        <p class="hx-sub">Sistemas de gestión desarrollados por nuestra cooperativa, adaptados a distintos sectores.</p>
+        <p class="hx-sub">Plataformas online desarrolladas por nuestra cooperativa, adaptadas a distintos sectores.</p>
       </div>
       <a class="btn btn-ghost" href="{{ url('/servicios/') }}">Ver todas las soluciones {{ icon('ui-arrow-right') }}</a>
     </div>
+    {# Productos: orden, nombre y página en data/productos.json; acá van la foto, el ícono, el color y el texto #}
+    {% set CARDS = {
+      "gerp":      {"acc": "var(--green)", "icon": "GERP.svg", "logo": True,
+                    "alt": "GERP, software de gestión: módulos de ventas, compras, facturación, inventario y contabilidad",
+                    "text": "Sistema integral de gestión empresarial basado en Odoo para pymes, organizaciones e instituciones."},
+      "geagro":    {"acc": "#e0a800", "icon": "GEAGRO.svg", "logo": True,
+                    "alt": "GEAGRO, software de gestión agropecuaria: campos, lotes, cultivos, cosecha, maquinaria, insumos e informes",
+                    "text": "Software de gestión agropecuaria para campañas agrícolas y viñedos, para tomar mejores decisiones."},
+      "gemedical": {"acc": "#6b3583", "icon": "GEMEDICAL.svg",
+                    "alt": "GEMEDICAL, software médico: agenda del centro de salud y panel del paciente en el celular",
+                    "text": "Turnero online, historia clínica y seguimiento de pacientes, con la página web de tu centro de salud."},
+      "geclub":    {"acc": "#1d1d1b", "icon": "GECLUB.svg",
+                    "alt": "GECLUB, sistema de gestión para clubes: panel de control y página «Nuestros clubes»",
+                    "text": "Plataforma online para gestionar socios, cuotas, actividades y la página web de tu club."},
+      "gepix":     {"acc": "#c22a72", "icon": "GEPIX.webp",
+                    "alt": "GEPIX, cartelería digital: promoción en un televisor de un café y el panel de contenidos en una notebook",
+                    "text": "Cartelería digital: creá, programá y mostrá contenidos en todas tus pantallas desde un solo lugar."},
+      "gema":      {"acc": "var(--orange)", "icon": "GEMA.svg", "logo": True,
+                    "alt": "GEMA, software para talleres de matafuegos: extintores, vencimientos, órdenes de trabajo, clientes, certificados, obleas e informes",
+                    "text": "Gestión online de servicios para talleres de extintores y matafuegos: vencimientos, obleas y avisos."},
+    } %}
     <div class="hx-product-grid">
-      {# GERP · verde #}
-      <article class="hx-product" style="--acc: var(--green)">
-        <div class="hx-product-photo"><img src="{{ img('productos/gerp-modulos.webp') }}" alt="GERP, software de gestión: módulos de ventas, compras, facturación, inventario y contabilidad" loading="lazy" width="1200" height="675"></div>
-        <span class="hx-badge hx-badge-logo"><img src="{{ asset('GERP.svg') }}" alt="" width="60" height="60"></span>
-        <h3>GERP</h3>
-        <p>Sistema integral de gestión empresarial basado en Odoo para pymes, organizaciones e instituciones.</p>
-        <a class="hx-cta" href="{{ url('/software-de-gestion-completo/') }}">Conocer GERP {{ icon('ui-arrow-right') }}</a>
+      {% for key, p in PRODUCTOS.items() if key in CARDS %}{% set c = CARDS[key] %}
+      <article class="hx-product" style="--acc: {{ c.acc }}">
+        <div class="hx-product-photo"><img src="{{ img('productos/' ~ key ~ '-modulos.webp') }}" alt="{{ c.alt }}" loading="lazy" width="1200" height="675"></div>
+        <span class="hx-badge{{ ' hx-badge-logo' if c.logo }}"><img src="{{ asset(c.icon) }}" alt="" width="60" height="60"></span>
+        <h3>{{ p.nombre }}</h3>
+        <p>{{ c.text }}</p>
+        <a class="hx-cta" href="{{ url(p.pagina) }}">Conocer {{ p.nombre }} {{ icon('ui-arrow-right') }}</a>
       </article>
-      {# GEAGRO · amarillo #}
-      <article class="hx-product" style="--acc: #e0a800">
-        <div class="hx-product-photo"><img src="{{ img('productos/geagro-modulos.webp') }}" alt="GEAGRO, software de gestión agropecuaria: campos, lotes, cultivos, cosecha, maquinaria, insumos e informes" loading="lazy" width="1200" height="675"></div>
-        <span class="hx-badge hx-badge-logo"><img src="{{ asset('GEAGRO.svg') }}" alt="" width="60" height="60"></span>
-        <h3>GEAGRO</h3>
-        <p>Software de gestión agropecuaria para campañas agrícolas y viñedos, para tomar mejores decisiones.</p>
-        <a class="hx-cta" href="{{ url('/software-agropecuario-geagro/') }}">Conocer GEAGRO {{ icon('ui-arrow-right') }}</a>
-      </article>
-      {# GEMA · naranja #}
-      <article class="hx-product" style="--acc: var(--orange)">
-        <div class="hx-product-photo"><img src="{{ img('productos/gema-modulos.webp') }}" alt="GEMA, software para talleres de matafuegos: extintores, vencimientos, órdenes de trabajo, clientes, certificados, obleas e informes" loading="lazy" width="1200" height="675"></div>
-        <span class="hx-badge hx-badge-logo"><img src="{{ asset('GEMA.svg') }}" alt="" width="60" height="60"></span>
-        <h3>GEMA</h3>
-        <p>Gestión online de servicios para talleres de extintores y matafuegos: vencimientos, obleas y avisos.</p>
-        <a class="hx-cta" href="{{ url('/software-gestion-matafuegos-extintores/') }}">Conocer GEMA {{ icon('ui-arrow-right') }}</a>
-      </article>
-      {# Desarrollos a medida · violeta #}
-      <article class="hx-product" style="--acc: #7a45c8">
+      {% endfor %}
+      {# Desarrollos a medida · violeta: ocupa todo el ancho, debajo de los productos #}
+      <article class="hx-product hx-product-wide" style="--acc: #7a45c8">
         <div class="hx-product-photo"><img src="{{ img('productos/desarrollos-a-medida.webp') }}" alt="Desarrollo de software a medida con Python, Odoo y PostgreSQL: análisis de procesos, módulos, integraciones, migración de datos y soporte" loading="lazy" width="1200" height="675"></div>
-        <span class="hx-badge hx-badge-icon">{{ icon('ui-code') }}</span>
-        <h3>Desarrollos a medida</h3>
-        <p>Soluciones personalizadas según los procesos de cada organización, con Django, Odoo y tecnologías libres.</p>
-        <a class="hx-cta" href="#contacto">Contanos tu proyecto {{ icon('ui-arrow-right') }}</a>
+        <div class="hx-product-body">
+          <span class="hx-badge hx-badge-icon">{{ icon('ui-code') }}</span>
+          <h3>Desarrollos a medida</h3>
+          <p>¿Tu organización necesita algo distinto? Creamos soluciones personalizadas según sus procesos, con Django, Odoo y tecnologías libres.</p>
+          <a class="hx-cta" href="#contacto">Contanos tu proyecto {{ icon('ui-arrow-right') }}</a>
+        </div>
       </article>
     </div>
   </div>

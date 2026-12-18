@@ -111,6 +111,19 @@ PAGES = [
          title="GEAGRO: software agropecuario de la cooperativa GENEOS",
          description="GEAGRO es el software agropecuario que desarrolla la cooperativa GENEOS en Tandil, con versiones para cereales y viñedos. Planes y demo en geagro.ar.",
          crumb="Software Agropecuario GEAGRO", og="og/geagro.jpg", priority="0.9"),
+    dict(tpl="gemedical.html", out="software-medico-turnos-historia-clinica/", parent="servicios/",
+         # La palabra clave principal queda para gemedical.ar; acá se presenta el producto como desarrollo de GENEOS
+         title="GEMEDICAL: software médico de la cooperativa GENEOS",
+         description="GEMEDICAL, el software para centros de salud de GENEOS: turnero online, historia clínica, recordatorios y la web del centro. Planes en gemedical.ar.",
+         crumb="Software Médico GEMEDICAL", og="og/gemedical.jpg", priority="0.9"),
+    dict(tpl="geclub.html", out="software-gestion-clubes/", parent="servicios/",
+         title="GECLUB: software para clubes de la cooperativa GENEOS",
+         description="GECLUB, la plataforma de GENEOS para clubes: socios, cuotas y tesorería, actividades, espacios y la web del club. Módulos y demo en geclub.ar.",
+         crumb="Software para Clubes GECLUB", og="og/geclub.jpg", priority="0.9"),
+    dict(tpl="gepix.html", out="carteleria-digital-gepix/", parent="servicios/",
+         title="GEPIX: cartelería digital de la cooperativa GENEOS",
+         description="GEPIX, la cartelería digital de GENEOS: creá, programá y mostrá contenidos en todas tus pantallas desde un solo lugar, con playlists y gamificación.",
+         crumb="Cartelería Digital GEPIX", og="og/gepix.jpg", priority="0.9"),
     dict(tpl="staff-augmentation.html", out="staff-augmentation/", parent="servicios/",
          title="Staff Augmentation en Argentina | Talento IT – GENEOS",
          description="Ampliá tu equipo con desarrolladores, DevOps, analistas y diseñadores UX/UI de Argentina. Staff augmentation flexible con GENEOS.",
@@ -133,7 +146,7 @@ PAGES = [
          crumb="Quiénes somos", og="og/quienes-somos.jpg", priority="0.7"),
     dict(tpl="recursos.html", out="recursos/",
          title="Recursos de marca: logos y brochures | GENEOS",
-         description="Descargá los logotipos oficiales, manuales de identidad y brochures comerciales de GENEOS y de sus productos GERP, GEAGRO y GEMA.",
+         description="Descargá los logotipos oficiales, manuales de identidad y brochures comerciales de GENEOS y de sus productos GERP, GEAGRO, GEMA y más.",
          crumb="Recursos", priority="0.4"),
     dict(tpl="contacto.html", out="contacto-geneos/",
          title="Contacto | GENEOS, cooperativa de software libre",
@@ -334,8 +347,9 @@ def build():
     # llms.txt: resumen del sitio para buscadores con IA (ChatGPT, Perplexity, Gemini…)
     llms = ["# GENEOS", "",
             "> Cooperativa de Trabajo GENEOS Ltda. (Tandil, Argentina): desarrollo de software libre para organizaciones de "
-            "Argentina y Latinoamérica. Productos propios GERP (ERP basado en Odoo), GEMA (gestión de talleres de matafuegos) "
-            "y GEAGRO (gestión agropecuaria), además de staff augmentation, apps, sitios web, campus Moodle y diseño.", "",
+            "Argentina y Latinoamérica. Productos propios GERP (ERP basado en Odoo), GEAGRO (gestión agropecuaria), "
+            "GEMEDICAL (centros de salud), GECLUB (clubes), GEPIX (cartelería digital) y GEMA (talleres de matafuegos), "
+            "además de staff augmentation, apps, sitios web, campus Moodle y diseño.", "",
             f"Contacto: {SITE['email']} · WhatsApp {SITE['phone']} · {SITE['street']}, {SITE['city']}, {SITE['province']}", "",
             "## Páginas"]
     llms += [f"- [{pg['title']}]({abs_url(pg['out'])}): {pg['description']}" for pg in PAGES if not pg.get("noindex")]

@@ -41,6 +41,53 @@
   --pp-hero-mid: .86; --pp-hero-mid-at: 48%; --pp-hero-fade-at: 72%;
 }
 
+/* GEMEDICAL, GECLUB y GEPIX: colores tomados de sus sitios comerciales y del brochure de GEPIX */
+.pp-theme-gemedical {
+  --pp-deep-rgb: 46, 23, 72;
+  --pp-heading: #45266a; --pp-text: #2a2433; --pp-muted: #5e5468; --pp-bg: #fbf9fd; --pp-border: #e8dff2;
+  --pp-accent: #6b3583; --pp-highlight: #f2ad24;
+  --pp-soft: #f6f1fb; --pp-soft-2: #f6f1fb; --pp-icon-bg: #efe5f8; --pp-line: #c9b0e3; --pp-line-2: #dccbf1; --pp-line-3: #ece3f6;
+  --pp-btn: #6b3583; --pp-btn-hover: #45266a; --pp-btn-text: #fff;
+  --pp-btn2: #f2ad24; --pp-btn2-text: #2e1748;
+  --pp-quote-bg: #45266a; --pp-on-dark-muted: #e2d6f0;
+  --pp-eyebrow-2: #6b3583; --pp-steps-ico: #6b3583;
+  --pp-hero-bg: radial-gradient(120% 90% at 85% 20%, #7a4598 0%, rgba(122, 69, 152, 0) 60%), linear-gradient(135deg, #2e1748 0%, #45266a 55%, #5b3088 100%);
+  --pp-band-bg: linear-gradient(135deg, #2e1748 0%, #45266a 55%, #6b3583 100%);
+}
+.pp-theme-gemedical .pp-hl { color: #f2ad24; }
+.pp-theme-geclub {
+  --pp-deep-rgb: 42, 21, 33;
+  --pp-heading: #1d1d1b; --pp-text: #2b2628; --pp-muted: #5f5559; --pp-bg: #fdf9fb; --pp-border: #f1dde6;
+  --pp-accent: #c2386e; --pp-highlight: #e86f99;
+  --pp-soft: #fdf0f5; --pp-soft-2: #fdf0f5; --pp-icon-bg: #fbe3ec; --pp-line: #f0b6cb; --pp-line-2: #f6cfdd; --pp-line-3: #fbe7ef;
+  --pp-btn: #c2386e; --pp-btn-hover: #8e2652; --pp-btn-text: #fff;
+  --pp-btn2: #c2386e; --pp-btn2-text: #fff;
+  --pp-quote-bg: #2a1521; --pp-on-dark-muted: #f3dbe5;
+  --pp-eyebrow-2: #b8326a; --pp-steps-ico: #c2386e;
+  --pp-hero-bg: radial-gradient(110% 90% at 88% 15%, rgba(232, 111, 153, .45) 0%, rgba(232, 111, 153, 0) 55%), linear-gradient(135deg, #1d1d1b 0%, #2a1521 50%, #5e2342 100%);
+  --pp-band-bg: linear-gradient(120deg, #2a1521 0%, #7d2f55 55%, #b8326a 100%);
+}
+.pp-theme-geclub .pp-eyebrow { color: #b8326a; }
+.pp-theme-geclub .pp-eyebrow-light { color: #f7a8c4; }
+.pp-theme-geclub .pp-dot { color: #e86f99; }
+.pp-theme-geclub .pp-hl { color: #f08fb2; }
+.pp-theme-gepix {
+  --pp-deep-rgb: 46, 18, 74;
+  --pp-heading: #3b1f63; --pp-text: #27213a; --pp-muted: #5c5470; --pp-bg: #fbf8fd; --pp-border: #ebdff3;
+  --pp-accent: #c22a72; --pp-highlight: #e44190;
+  --pp-soft: #fbf1f7; --pp-soft-2: #f8f0fa; --pp-icon-bg: #f8e3ef; --pp-line: #e9a9c9; --pp-line-2: #efc3da; --pp-line-3: #f6dfeb;
+  --pp-btn: #c22a72; --pp-btn-hover: #9b1f5a; --pp-btn-text: #fff;
+  --pp-btn2: #e44190; --pp-btn2-text: #fff;
+  --pp-quote-bg: #3b1f63; --pp-on-dark-muted: #e6d8f2;
+  --pp-eyebrow-2: #c22a72; --pp-steps-ico: #553088;
+  --pp-hero-bg: radial-gradient(110% 90% at 90% 10%, rgba(228, 65, 144, .5) 0%, rgba(228, 65, 144, 0) 55%), linear-gradient(135deg, #24103d 0%, #3b1f63 55%, #553088 100%);
+  --pp-band-bg: linear-gradient(120deg, #3b1f63 0%, #7a2f88 55%, #e44190 100%);
+}
+.pp-theme-gepix .pp-hl { color: #f27bb3; }
+.pp-theme-gepix .pp-eyebrow-light { color: #f7a8cb; }
+/* GEPIX: la foto del hero lleva bordes redondeados */
+.pp-theme-gepix .pp-shot { border-radius: 18px; }
+
 .pp-theme-staff {
   /* Amarillo como único color de identidad (marca: segmento Staff Augmentation). Texto de acento en ámbar oscuro para contraste AA. */
   --pp-deep-rgb: 120, 80, 0;

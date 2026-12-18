@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m with context %}
+{% import "partials/product.html" as pp with context %}
+{#
+  GECLUB · presentación institucional dentro de GENEOS.
+  La landing comercial completa (módulos, tienda y biblioteca, preguntas frecuentes, brochure y demo) vive en el
+  proyecto independiente web-geclub (geclub.ar). Este contenido es propio: no copiar párrafos de la comercial.
+#}
+{% set COMMERCIAL = PRODUCTOS.geclub.sitio %}
+{% set R = "#c2386e" %}{% set N = "#1d1d1b" %}
+
+{% block schema %}
+{{ jsonld({"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "GECLUB",
+  "alternateName": "GECLUB Plataforma de Gestión de Clubes", "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Software de gestión para clubes", "operatingSystem": "Web",
+  "description": description, "url": abs_url(page.out), "sameAs": [COMMERCIAL] if COMMERCIAL else [],
+  "image": abs_url("assets/img/og/geclub.jpg"), "publisher": {"@id": abs_url("#organizacion")},
+  "featureList": ["Socios", "Cuotas y tesorería", "Actividades y disciplinas", "Espacios y alquileres", "Comunicación con socios", "Página web del club"]}) }}
+{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/product.css') }}">{% endblock %}
+{% block body_class %}page-geclub page-product{% endblock %}
+
+{% block content %}
+<div class="pp pp-theme-geclub">
+
+{{ pp.hero({
+  "wave_next": "#fff",
+  "logo": "productos/geclub-logo-blanco.svg", "logo_alt": "GECLUB, plataforma de gestión de clubes", "logo_w": 300, "logo_h": 72,
+  "title": [["Software de gestión", false], ["para clubes", true]],
+  "lead": "GECLUB ordena los socios, las cuotas y las actividades de tu institución, y le da a cada club su propia página web.",
+  "actions": ([{"label": "Visitar sitio de GECLUB", "href": COMMERCIAL, "style": "accent", "icon": "bi-box-arrow-up-right", "external": true}] if COMMERCIAL else [])
+             + [{"label": "Conocer GECLUB", "href": "#que-es", "style": "outline-light", "icon": "bi-arrow-down"}],
+  "media": {"shot": {"src": "geclub/geclub-hero.webp", "alt": "GECLUB: panel de control del club y página «Nuestros clubes»", "w": 1600, "h": 828}},
+}) }}
+
+{{ pp.intro({
+  "id": "que-es", "title": "Qué es GECLUB",
+  "button": {"label": "Conocer más sobre GECLUB", "href": COMMERCIAL, "icon": "bi-box-arrow-up-right", "external": true} if COMMERCIAL else None,
+  "text": "GECLUB es la <strong>plataforma online</strong> que desarrollamos en GENEOS para <strong>clubes e instituciones deportivas y sociales</strong>. Reemplaza las planillas dispersas por un sistema único para la <strong>administración</strong>, las <strong>actividades</strong> y la <strong>relación con los socios</strong>.",
+  "items": [["bi-people", "Padrón de socios al día"], ["bi-coin", "Cuotas, cobros y deudas"], ["bi-calendar3", "Actividades, horarios y asistencias"], ["bi-globe", "Página web del club"]],
+}) }}
+
+{{ pp.modules({
+  "id": "modulos", "soft": true, "eyebrow": "Módulos", "title": "Todo tu club en un solo lugar",
+  "items": [
+    {"icon": "bi-person", "color": R, "title": "Socios", "text": "Altas, bajas, categorías y la ficha de cada socio."},
+    {"icon": "bi-coin", "color": N, "title": "Cuotas y tesorería", "text": "Emisión de cuotas, cobros, deudas, recibos y cajas."},
+    {"icon": "bi-calendar3", "color": R, "title": "Actividades", "text": "Disciplinas, profesores, cupos, inscripciones y asistencias."},
+    {"icon": "bi-buildings", "color": N, "title": "Espacios y alquileres", "text": "Reservas de canchas, salones y la infraestructura del club."},
+    {"icon": "bi-send", "color": R, "title": "Comunicación", "text": "Novedades, avisos y recordatorios para los socios."},
+    {"icon": "bi-bar-chart-line", "color": N, "title": "Reportes", "text": "Indicadores claros para decidir en cada comisión."},
+  ],
+}) }}
+
+{{ pp.showcase({
+  "id": "web-del-club", "eyebrow": "Presencia digital", "title": "Tu club tiene su lugar en internet",
+  "text": "Cada institución tiene su <strong>propia página web</strong>, con su escudo y sus colores, para mostrar actividades y horarios, compartir novedades y sumar servicios online para socios y vecinos.",
+  "checks": ["Identidad propia: escudo, colores e imágenes", "Disciplinas, categorías y horarios", "Tienda, biblioteca y solicitud para asociarse"],
+  "shot": {"src": "geclub/geclub-web.webp", "alt": "Página web de un club hecha con GECLUB", "w": 976, "h": 427},
+}) }}
+
+{{ pp.modules({
+  "id": "para-quien", "soft": true, "cols": 3, "eyebrow": "A quién está dirigido", "title": "Pensado para la vida de un club",
+  "items": [
+    {"icon": "bi-bullseye", "color": R, "title": "Clubes deportivos", "text": "Instituciones con varias disciplinas, categorías y profesores."},
+    {"icon": "bi-shop", "color": N, "title": "Clubes sociales y de barrio", "text": "Clubes que administran socios, cuotas, espacios y eventos."},
+    {"icon": "bi-diagram-3", "color": R, "title": "Asociaciones", "text": "Entidades civiles que necesitan ordenar su padrón y su tesorería."},
+  ],
+}) }}
+
+{{ pp.about({
+  "id": "geneos", "color": "#fff",
+  "eyebrow": "Desarrollado por GENEOS", "title": "Un producto de nuestra cooperativa de software.",
+  "paragraphs": ["GECLUB es un desarrollo de <strong>GENEOS</strong>, cooperativa de tecnología de Tandil con más de 10 años creando soluciones con software libre.",
+                 "Lo construimos junto a clubes de nuestra región, y acompañamos a cada institución en la carga de datos y la puesta en marcha."],
+  "stats": [{"icon": "bi-calendar-event", "title": "10+ años", "text": "desarrollando software"},
+            {"icon": "bi-people", "title": "Equipo propio", "text": "desarrollo y soporte"},
+            {"icon": "bi-code-slash", "title": "Software libre", "text": "soluciones que evolucionan"}],
+}) }}
+
+{{ pp.band({
+  "eyebrow": "GECLUB",
+  "title": "Menos planillas, más tiempo para el club.",
+  "text": "Módulos, preguntas frecuentes y demo en el sitio de GECLUB.",
+  "actions": ([{"label": "Visitar sitio de GECLUB", "href": COMMERCIAL, "style": "accent", "icon": "bi-box-arrow-up-right", "external": true}] if COMMERCIAL else [])
+             + [{"label": "Escribinos por WhatsApp", "href": wa('Hola, quiero consultar por GECLUB'), "style": "ghost-light", "icon": "bi-whatsapp", "external": true}],
+}) }}
+
+</div>
+{% endblock %}
