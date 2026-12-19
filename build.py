@@ -90,7 +90,7 @@ def _logo_ratio(rel):
 for _p in PRODUCTOS.values():
     for _k in ("logo", "logo_oscuro"):
         if _p.get(_k):
-            _p[_k + "_w"] = round(16 * _logo_ratio(_p[_k]))
+            _p[_k + "_w"] = round(12 * _logo_ratio(_p[_k]))
 
 SITE["products"] = [(p["nombre"], p["descripcion"], p["url"], p["logo"]) for p in PRODUCTOS.values() if p.get("url")]
 

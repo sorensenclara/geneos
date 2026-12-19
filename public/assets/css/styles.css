@@ -568,12 +568,10 @@ ol.steps { padding: 0; margin: 0; }
    Logos en gris, todos con el mismo peso; al pasar el mouse toman sus colores. En el celular no se muestra. */
 .topbar { position: relative; background: #000; border-bottom: 1px solid rgba(255, 255, 255, .08); }
 .topbar-inner { display: flex; align-items: center; justify-content: flex-end; height: 35px; }
-.topbar-products { list-style: none; display: flex; align-items: center; gap: 26px; margin: 0; padding: 0; }
+.topbar-products { list-style: none; display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; }
 .topbar-products a { display: flex; align-items: center; height: 35px; }
-.tb-logo { display: block; height: 16px; width: auto; transition: filter .25s, opacity .25s; }
-/* Mismo peso visual: los logos más anchos o más llenos van apenas más bajos */
-.tb-gemedical .tb-logo { height: 14px; }
-.tb-geclub .tb-logo, .tb-gema .tb-logo { height: 17px; }
+/* Solo el nombre de cada producto, todos a la misma altura de letra */
+.tb-logo { display: block; height: 12px; width: auto; transition: filter .25s, opacity .25s; }
 .tb-logo-claro { display: none; }
 .tb-logo-oscuro { filter: grayscale(1) brightness(0) invert(.72); }
 .topbar-products a:hover .tb-logo, .topbar-products a:focus-visible .tb-logo { filter: none; }
