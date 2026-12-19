@@ -623,7 +623,7 @@ main > section:nth-of-type(even)::before { transform: scaleX(-1); }
 /* =========================================================
    INICIO · rediseño (prefijo hx-)
    ========================================================= */
-.hx-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 8px; color: var(--green); }
+.hx-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 8px; color: #127a3a; } /* verde un poco más oscuro que --green: contraste AA sobre blanco en texto de 13 px */
 .hx-eyebrow-light { color: var(--green-bright); }
 .hx-title { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; margin: 0 0 10px; }
 .hx-sub { margin: 0; color: #4b5563; }

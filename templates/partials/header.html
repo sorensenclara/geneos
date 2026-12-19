@@ -17,7 +17,7 @@
     <ul class="topbar-products">
       {# Dos versiones a color por producto (fondo oscuro y fondo claro); el CSS muestra la que corresponde, en gris hasta el hover #}
       {% for key, p in PRODUCTOS.items() if p.url %}
-      <li class="tb-{{ key }}"><a href="{{ p.url }}" target="_blank" rel="noopener" title="{{ p.nombre }} · {{ p.descripcion }}" aria-label="{{ p.nombre }}, {{ p.descripcion }} (se abre en una pestaña nueva)"><img class="tb-logo tb-logo-oscuro" src="{{ img(p.logo_oscuro) }}" alt="{{ p.nombre }}" height="16" width="70"><img class="tb-logo tb-logo-claro" src="{{ img(p.logo) }}" alt="" aria-hidden="true" height="16" width="70" loading="lazy"></a></li>
+      <li class="tb-{{ key }}"><a href="{{ p.url }}" target="_blank" rel="noopener" title="{{ p.nombre }} · {{ p.descripcion }}" aria-label="{{ p.nombre }}, {{ p.descripcion }} (se abre en una pestaña nueva)"><img class="tb-logo tb-logo-oscuro" src="{{ img(p.logo_oscuro) }}" alt="{{ p.nombre }}" height="16" width="{{ p.logo_oscuro_w }}"><img class="tb-logo tb-logo-claro" src="{{ img(p.logo) }}" alt="" aria-hidden="true" height="16" width="{{ p.logo_w }}" loading="lazy"></a></li>
       {% endfor %}
     </ul>
   </div>

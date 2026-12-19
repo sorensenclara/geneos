@@ -73,6 +73,25 @@ SITE = {
 PRODUCTOS = {k: v for k, v in json.loads((ROOT / "data" / "productos.json").read_text()).items() if not k.startswith("_")}
 for _p in PRODUCTOS.values():
     _p["sitio"] = _p["url"] if _p.get("url_confirmada") and _p.get("url") else ""  # vacío: no se muestran los botones
+
+def _logo_ratio(rel):
+    """Proporción ancho/alto de un logo (SVG por su viewBox; WebP/PNG con Pillow si está). Para los width/height del HTML."""
+    f = ROOT / "static" / "assets" / "img" / rel
+    try:
+        if f.suffix == ".svg":
+            vb = re.search(r'viewBox="([^"]+)"', f.read_text(errors="ignore")).group(1).replace(",", " ").split()
+            return float(vb[2]) / float(vb[3])
+        from PIL import Image
+        with Image.open(f) as im:
+            return im.width / im.height
+    except Exception:
+        return 4.4
+
+for _p in PRODUCTOS.values():
+    for _k in ("logo", "logo_oscuro"):
+        if _p.get(_k):
+            _p[_k + "_w"] = round(16 * _logo_ratio(_p[_k]))
+
 SITE["products"] = [(p["nombre"], p["descripcion"], p["url"], p["logo"]) for p in PRODUCTOS.values() if p.get("url")]
 
 # Trabajos e imágenes de identidad: los genera GENEOS Web Admin (data/trabajos.json y data/identidad.json).
